@@ -2,8 +2,12 @@ import { useState } from "react";
 import { addMonths, formatDDMM, ltr, HEBREW_WEEKDAY_NAMES, HEBREW_WEEKDAYS, hebrewWeekday, monthDates, monthLabel, weekdayOf } from "../domain/calendar";
 import { hoursFor, hoursLabel } from "../domain/rules";
 import { HOUSE_NAME, SHIFT_NAME } from "../domain/standard";
-import type { Assignment } from "../domain/types";
-import { cycleConstraint, LEVEL_MARK, LEVEL_NAME } from "./Constraints";
+import type { Assignment, ConstraintLevel } from "../domain/types";
+
+const CYCLE: (ConstraintLevel | null)[] = [null, "can", "prefer", "preferNot", "cannot"];
+const nextMark = (m: ConstraintLevel | null) => CYCLE[(CYCLE.indexOf(m) + 1) % CYCLE.length];
+import { markFor, setShiftMark, submittedCounts, WORK_SHIFTS } from "../domain/submissions";
+import { LEVEL_CLASS, LEVEL_NAME } from "./Constraints";
 import { useStore } from "./store";
 
 type Tab = "shifts" | "cons" | "swaps";
@@ -36,7 +40,7 @@ export function Phone() {
     return hoursLabel(state.settings, a) || ltr(`${h.start}–${h.end}`);
   };
   const dates = monthDates(planMonth);
-  const lead = weekdayOf(dates[0]);
+  const sub = submittedCounts(state.constraints, empId, planMonth);
 
   return (
     <div className="phone-page">
@@ -118,35 +122,38 @@ export function Phone() {
 
         {tab === "cons" && (
           <div className="card">
-            <div className="row" style={{ marginBottom: 8 }}>
-              <h3 style={{ margin: 0 }}>אילוצים ל{monthLabel(planMonth)}</h3>
+            <h3 style={{ margin: "0 0 4px" }}>הגשה ל{monthLabel(planMonth)}</h3>
+            <div className="small muted" style={{ marginBottom: 6 }}>
+              לחיצה על משמרת מחליפה: יכול/ה ← מעדיף/ה ← מעדיף/ה שלא ← לא יכול/ה ← ריק.
             </div>
-            <div className="small muted" style={{ marginBottom: 8 }}>
-              לחיצה על יום: {LEVEL_MARK.cannot} {LEVEL_NAME.cannot} ← {LEVEL_MARK.preferNot} {LEVEL_NAME.preferNot} ← {LEVEL_MARK.prefer} {LEVEL_NAME.prefer}
+            <div className="small" style={{ marginBottom: 10 }}>
+              <b>הגשת {sub.total} משמרות:</b> בוקר אמצ״ש {sub.morning} · ערב אמצ״ש {sub.evening} · לילה אמצ״ש {sub.night} · סופ״ש {sub.weekend}
             </div>
-            <div className="cal">
-              {HEBREW_WEEKDAYS.map((d) => (
-                <span key={d} className="h">
-                  {d}
-                </span>
-              ))}
-              {Array.from({ length: lead }, (_, i) => (
-                <span key={`x${i}`} />
-              ))}
-              {dates.map((d) => {
-                const c = state.constraints.find((x) => x.empId === empId && x.date === d);
-                return (
-                  <button
-                    key={d}
-                    className={c ? `mk-${c.level}` : ""}
-                    onClick={() => update((s) => cycleConstraint(s, empId, d))}
-                    aria-label={`${formatDDMM(d)}: ${c ? LEVEL_NAME[c.level] : "פנוי/ה"}`}
-                  >
-                    {c ? LEVEL_MARK[c.level] : Number(d.slice(8))}
-                  </button>
-                );
-              })}
-            </div>
+            {dates.map((d) => (
+              <div key={d} className={`subday ${weekdayOf(d) >= 5 ? "we" : ""}`}>
+                <b>
+                  {HEBREW_WEEKDAYS[weekdayOf(d)]}׳ {formatDDMM(d)}
+                </b>
+                <div className="subbtns">
+                  {WORK_SHIFTS.map((sh) => {
+                    const m = markFor(state.constraints, empId, d, sh);
+                    const off = sh === "night" && emp.role === "young";
+                    return (
+                      <button
+                        key={sh}
+                        className={m ? LEVEL_CLASS[m] : ""}
+                        disabled={off}
+                        onClick={() => update((s) => ({ ...s, constraints: setShiftMark(s.constraints, empId, d, sh, nextMark(m)) }))}
+                        aria-label={`${formatDDMM(d)} ${SHIFT_NAME[sh]}: ${m ? LEVEL_NAME[m] : "לא הוגש"}`}
+                      >
+                        <span>{SHIFT_NAME[sh]}</span>
+                        <small>{off ? "—" : m ? LEVEL_NAME[m] : "לא הוגש"}</small>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
           </div>
         )}
 

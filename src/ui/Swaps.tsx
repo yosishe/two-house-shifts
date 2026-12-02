@@ -113,7 +113,7 @@ export function Swaps() {
         <div className="card">
           <h2>קשה להחליף</h2>
           <div className="small muted" style={{ marginBottom: 8 }}>
-            משמרות מהיום והלאה שרק {HARD_TO_SWAP} עובדים או פחות יכולים לקחת בלי הסתייגות, ושזה גם סוג המשמרת והבית שלהם. כדאי לדעת מראש.
+            משמרות מהיום והלאה שרק עובד/ת אחד/ת לכל היותר הגיש/ה, יכול/ה לקחת בלי הסתייגות, ושזה הבית שלו/ה. כדאי לדעת מראש.
           </div>
           <div className="list">
             {hard.slice(0, 12).map(({ a, good }) => (

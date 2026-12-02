@@ -189,6 +189,7 @@ export function Schedule({ focus }: { focus?: string }) {
                           >
                             <span className="nm">{e?.name ?? "?"}</span>
                             {hard.has(a.id) && <span className="hard" aria-label="קשה להחליף" />}
+                            {e?.lead && <span className="tg lead">אחמ״ש</span>}
                             {a.backup && <span className="tg bk">גיבוי</span>}
                             {a.overlap && <span className="tg ovl">חפיפה</span>}
                             {e?.role === "young" && <span className="tg yg">צעיר</span>}

@@ -74,7 +74,7 @@ const short = (t: HHMM) => (t.endsWith(":00") ? String(Number(t.slice(0, 2))) : 
 export type Severity = "absolute" | "warn" | "info";
 
 export interface Issue {
-  rule: RuleId | "constraint" | "role" | "adjacent" | "load" | "pattern";
+  rule: RuleId | "constraint" | "submission" | "role" | "adjacent" | "load" | "pattern";
   severity: Severity;
   message: string;
 }
@@ -102,12 +102,21 @@ export function checkPlacement(emp: Employee, date: ISODate, shift: ShiftKind, h
   if (shift !== "standby" && emp.role === "mgmt") abs("role", "איש/ת הנהלה, בכוננות בלבד");
   if (shift === "night" && emp.role === "young") abs("youngNoNight", "צוות צעיר לא עובד בלילה");
 
+  // Once an employee has submitted shifts for the month, a shift they did not submit is not theirs to take
+  // automatically; the manager can still place them by hand (a warning, not a block).
+  const month = date.slice(0, 7);
+  let submittedMonth = false;
+  let markedHere = false;
   for (const c of constraints) {
-    if (c.empId !== emp.id || c.date !== date) continue;
+    if (c.empId !== emp.id) continue;
+    if ((c.level === "can" || c.level === "prefer") && c.date.startsWith(month)) submittedMonth = true;
+    if (c.date !== date) continue;
     if (c.shift !== "day" && c.shift !== shift) continue;
+    markedHere = true;
     if (c.level === "cannot") abs("constraint", "סימן/ה שלא יכול/ה");
     if (c.level === "preferNot") warn("constraint", "מעדיף/ה שלא");
   }
+  if (shift !== "standby" && submittedMonth && !markedHere) warn("submission", "לא הגיש/ה את המשמרת");
 
   const same = own.find((a) => a.date === date && a.shift === shift);
   if (same) {

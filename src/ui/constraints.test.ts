@@ -13,10 +13,10 @@ describe("constraints screen helpers", () => {
     const e = s.employees.find((x) => x.role === "staff")!;
     const a = saveConstraint(s, { empId: e.id, date: "2027-01-12", shift: "evening", level: "cannot" });
     const b = saveConstraint(a, { empId: e.id, date: "2027-01-12", shift: "evening", level: "preferNot" });
-    const mine = b.constraints.filter((c) => c.empId === e.id && c.date === "2027-01-12");
+    const mine = b.constraints.filter((c) => c.empId === e.id && c.date === "2027-01-12" && c.shift === "evening");
     expect(mine.map((c) => `${c.shift}:${c.level}`)).toEqual(["evening:preferNot"]);
     const c = saveConstraint(b, { empId: e.id, date: "2027-01-12", shift: "morning", level: "cannot" });
-    expect(c.constraints.filter((x) => x.empId === e.id && x.date === "2027-01-12").length).toBe(2);
+    expect(c.constraints.filter((x) => x.empId === e.id && x.date === "2027-01-12" && (x.shift === "evening" || x.shift === "morning")).length).toBe(2);
     const moved = saveConstraint(c, { empId: e.id, date: "2027-01-13", shift: "morning", level: "cannot" }, `c-${e.id}-2027-01-12-morning`);
     expect(moved.constraints.some((x) => x.id === `c-${e.id}-2027-01-12-morning`)).toBe(false);
     expect(moved.constraints.some((x) => x.id === `c-${e.id}-2027-01-13-morning`)).toBe(true);

@@ -61,6 +61,7 @@ export function Employees() {
                   <td>
                     <div className="chips">
                       <span className={`pill ${x.role === "mgmt" ? "p-brand" : x.role === "young" ? "p-ok" : "p-mut"}`}>{ROLE_NAME[x.role]}</span>
+                      {x.lead && <span className="pill p-brand">אחמ״ש</span>}
                       {x.trainee && <span className="pill p-warn">בחפיפה</span>}
                       {x.backup && <span className="pill p-mut">גיבוי</span>}
                     </div>
@@ -91,7 +92,7 @@ export function Employees() {
           </tbody>
         </table>
       </div>
-      <Note>הדפוס של כל עובד (בית, תמהיל משמרות, ימים קבועים, לילות וסופי שבוע) נלמד מהסידור שלך. המנוע משתדל לשמור עליו. השמות בדויים.</Note>
+      <Note>הדפוס של כל עובד (בית, תמהיל משמרות, ימים קבועים, לילות וסופי שבוע) נלמד מהסידור שלך. המנוע משתדל לשמור עליו. השמות בדויים. בגיליון אין סימון של אחראי משמרת בחודשים האחרונים, ולכן בהדגמה מסומנים העובדים הוותיקים. אפשר לשנות בלחיצה על עובד.</Note>
       {e && (
         <Drawer title={e.name} sub={`${ROLE_NAME[e.role]} · ${HOME[e.house]}`} onClose={() => setEdit(null)}>
           <div className="row">
@@ -123,6 +124,12 @@ export function Employees() {
               <span>פעיל/ה החודש</span>
               <Switch on={e.active !== false} label="פעיל" onChange={(v) => patch({ active: v })} />
             </div>
+            {e.role === "staff" && (
+              <div className="tgl">
+                <span>אחראי/ת משמרת</span>
+                <Switch on={!!e.lead} label="אחראי משמרת" onChange={(v) => patch({ lead: v })} />
+              </div>
+            )}
             <div className="tgl">
               <span>בחפיפה (נוסף על התקן)</span>
               <Switch on={e.trainee} label="בחפיפה" onChange={(v) => patch({ trainee: v })} />

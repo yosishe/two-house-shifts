@@ -1,10 +1,11 @@
 /** The demo state: pseudonymous employees with real patterns, invented constraints, December proposed by the engine. */
 import seed from "../data/seed.json";
-import { addMonths, monthDates } from "./calendar";
-import { mulberry32, propose } from "./engine";
+import { addMonths } from "./calendar";
+import { propose, scaledTarget } from "./engine";
+import { demoSubmissions } from "./submissions";
 import { defaultHours, defaultRules } from "./rules";
 import { defaultStandard } from "./standard";
-import type { Assignment, Constraint, Employee, MonthKey, Settings, SwapRequest, WorkShift } from "./types";
+import type { Assignment, Constraint, Employee, MonthKey, Settings, SwapRequest } from "./types";
 
 export interface AppState {
   version: 1;
@@ -24,31 +25,22 @@ export function defaultSettings(): Settings {
   return { standard: defaultStandard(), hours: defaultHours(), rules: defaultRules() };
 }
 
+/** The roster has no shift-lead mark in recent months, so the demo marks the most experienced staff (editable in the employees screen). */
+export const DEMO_LEADS = 10;
+
 export function seedEmployees(): Employee[] {
-  return (seed.employees as unknown as Employee[]).map((e) => ({ ...e, active: true }));
+  const emps = (seed.employees as unknown as Employee[]).map((e) => ({ ...e, active: true, lead: false }));
+  const leads = emps
+    .filter((e) => e.role === "staff" && !e.isNew && !e.trainee)
+    .sort((a, b) => scaledTarget(b, "2026-12") - scaledTarget(a, "2026-12") || a.id.localeCompare(b.id))
+    .slice(0, DEMO_LEADS)
+    .map((e) => e.id);
+  return emps.map((e) => ({ ...e, lead: leads.includes(e.id) }));
 }
 
-/** Invented constraints: a few "cannot" and "prefer not" days per person, and some requests. */
+/** Invented submissions and marks (see submissions.ts). Kept under the old name for the tests and callers. */
 export function demoConstraints(employees: Employee[], month: MonthKey, salt = 7): Constraint[] {
-  const rand = mulberry32(salt + Number(month.replace("-", "")));
-  const dates = monthDates(month);
-  const out: Constraint[] = [];
-  const kinds: (WorkShift | "day")[] = ["day", "day", "morning", "evening", "night"];
-  for (const e of employees) {
-    if (e.role === "mgmt") continue;
-    // about one in ten has not submitted yet
-    if (rand() < 0.1) continue;
-    const n = 1 + Math.floor(rand() * 3);
-    for (let i = 0; i < n; i++) {
-      const date = dates[Math.floor(rand() * dates.length)];
-      const r = rand();
-      const level = r < 0.55 ? "cannot" : r < 0.85 ? "preferNot" : "prefer";
-      const shift = level === "prefer" ? (e.fixed[0]?.shift ?? "evening") : kinds[Math.floor(rand() * kinds.length)];
-      if (out.some((c) => c.empId === e.id && c.date === date)) continue;
-      out.push({ id: `c-${e.id}-${date}`, empId: e.id, date, shift: e.role === "young" && shift === "night" ? "day" : shift, level });
-    }
-  }
-  return out;
+  return demoSubmissions(employees, month, salt);
 }
 
 export function buildDemo(): AppState {

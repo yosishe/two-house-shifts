@@ -108,7 +108,7 @@ export function employeeCost(emp: Employee, own: Assignment[], month: MonthKey, 
 
 /** A placement the engine may make on its own: no absolute issue and no back-to-back warning. */
 export function engineAllows(issues: Issue[]): boolean {
-  return !issues.some((i) => i.severity === "absolute" || (i.severity === "warn" && i.rule === "adjacent"));
+  return !issues.some((i) => i.severity === "absolute" || (i.severity === "warn" && (i.rule === "adjacent" || i.rule === "submission")));
 }
 
 export function propose(input: ProposeInput): ProposeResult {
@@ -308,6 +308,10 @@ function emptyReason(s: Slot, workers: Employee[], issuesFor: (e: Employee, s: S
       if (abs.rule === "constraint") bump("סימנו שלא יכולים");
       else if (abs.rule === "oneHousePerShift") bump("כבר במשמרת הזו");
       else bump("חסומים בכלל שהופעל");
+      continue;
+    }
+    if (is.some((i) => i.rule === "submission")) {
+      bump("לא הגישו את המשמרת");
       continue;
     }
     if (is.some((i) => i.rule === "adjacent" && i.severity === "warn")) {

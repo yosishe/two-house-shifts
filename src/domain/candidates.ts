@@ -16,7 +16,7 @@ export interface Candidate {
   verdict: Verdict;
   /** Lower = better fit. */
   score: number;
-  /** Clean and in the person's own pattern (the shift kind is a big part of their month, the house is theirs). */
+  /** Clean (submitted, nothing against it) and in the person's own house. */
   fit: boolean;
   pros: string[];
   cons: string[];
@@ -70,8 +70,7 @@ export function candidatesFor(q: SeatQuery, ctx: Ctx): CandidateList {
     const delta = employeeCost(emp, [...own, probe], month, settings, cons) - employeeCost(emp, own, month, settings, cons);
     const { pros, cons: minus } = reasons(emp, q, own, issues, month, constraints);
     const verdict: Verdict = engineAllows(issues) && !issues.some((i) => i.severity === "warn") && minus.length === 0 ? "good" : "warn";
-    const fit =
-      verdict === "good" && (q.shift === "standby" || (emp.mix[q.shift as WorkShift] >= FIT_SHARE && (!q.house || emp.house === "both" || emp.house === q.house)));
+    const fit = verdict === "good" && (!q.house || emp.house === "both" || emp.house === q.house);
     out.push({ emp, verdict, fit, score: delta, pros, cons: minus });
   }
   out.sort((a, b) => (a.verdict === b.verdict ? 0 : a.verdict === "good" ? -1 : 1) || a.score - b.score);
@@ -126,10 +125,8 @@ function reasons(emp: Employee, q: SeatQuery, own: Assignment[], issues: Issue[]
   return { pros: pros.slice(0, 4), cons };
 }
 
-/** A seat is hard to swap when at most this many employees fit it cleanly and in their own pattern. */
-export const HARD_TO_SWAP = 2;
-/** The shift kind must be at least this share of the person's month to count as "their" shift. */
-export const FIT_SHARE = 0.3;
+/** A seat is hard to swap when at most this many employees fit it cleanly: they submitted it, nothing speaks against it, and the house is theirs. */
+export const HARD_TO_SWAP = 1;
 
 export function isHardToSwap(a: Assignment, ctx: Ctx): boolean {
   const list = candidatesFor({ date: a.date, shift: a.shift, house: a.house, replacing: a }, ctx);

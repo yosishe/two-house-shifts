@@ -35,6 +35,8 @@ export interface Employee {
   isNew: boolean;
   /** Management on-call days (0..6). */
   standbyDays: number[];
+  /** Can lead a shift (אחראי/ת משמרת). */
+  lead?: boolean;
   active?: boolean;
 }
 
@@ -56,7 +58,8 @@ export interface Assignment {
   manual?: boolean;
 }
 
-export type ConstraintLevel = "cannot" | "preferNot" | "prefer";
+/** "can" = the employee submitted the shift (הגשה); the others are marks on top of that. */
+export type ConstraintLevel = "can" | "prefer" | "preferNot" | "cannot";
 
 export interface Constraint {
   id: string;
