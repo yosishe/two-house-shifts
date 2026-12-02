@@ -2,7 +2,7 @@ import { useState } from "react";
 import { addDays, formatDDMM, HEBREW_WEEKDAY_NAMES, ltr, monthDates, monthOf, weekdayOf, weekKey } from "../domain/calendar";
 import type { AppState } from "../domain/demo";
 import type { Constraint, ConstraintLevel, Employee, ISODate, WorkShift } from "../domain/types";
-import { Drawer } from "./common";
+import { Drawer, MonthNav } from "./common";
 import { useStore } from "./store";
 
 export const LEVEL_NAME: Record<ConstraintLevel, string> = { cannot: "לא יכול/ה", preferNot: "מעדיף/ה שלא", prefer: "מבקש/ת" };
@@ -33,6 +33,9 @@ export function notSubmitted(s: AppState, month: string): Employee[] {
   return s.employees.filter((e) => e.role !== "mgmt" && e.active !== false && !has.has(e.id)).sort((a, b) => a.name.localeCompare(b.name, "he"));
 }
 
+/** Lines a month cell shows before "+N". */
+const MONTH_LINES = 3;
+
 type Draft = { id?: string; empId: string; date: ISODate; shift: WorkShift | "day"; level: ConstraintLevel };
 
 export function Constraints() {
@@ -40,7 +43,7 @@ export function Constraints() {
   const first = monthDates(month)[0];
   const [start, setStart] = useState<ISODate>(() => weekKey(monthOf(state.today) === month ? state.today : first));
   const [prefs, setPrefs] = useState(false);
-  const [view, setView] = useState<"week" | "people">("week");
+  const [view, setView] = useState<"week" | "month">("week");
   const [showMissing, setShowMissing] = useState(false);
   const [draft, setDraft] = useState<Draft | null>(null);
 
@@ -88,7 +91,7 @@ export function Constraints() {
     <div className="wrap">
       <div className="head">
         <div>
-          <div className="kick">מי לא זמין ומתי. "לא יכול/ה" מחייב את המנוע, השאר הוא העדפה.</div>
+          <div className="kick">מי לא זמין ומתי. "לא יכול/ה" מחייב את המנוע, השאר הוא העדפה. בחודש: אדום לא יכול/ה, כתום מעדיף/ה שלא, ירוק מבקש/ת.</div>
           <h1>אילוצים</h1>
         </div>
         <div className="row">
@@ -96,8 +99,8 @@ export function Constraints() {
             <button className={view === "week" ? "on" : ""} onClick={() => setView("week")} role="tab" aria-selected={view === "week"}>
               שבוע
             </button>
-            <button className={view === "people" ? "on" : ""} onClick={() => setView("people")} role="tab" aria-selected={view === "people"}>
-              כל החודש, לפי עובד
+            <button className={view === "month" ? "on" : ""} onClick={() => setView("month")} role="tab" aria-selected={view === "month"}>
+              חודש
             </button>
           </div>
           <button className="btn pri" onClick={() => openNew()}>
@@ -107,6 +110,7 @@ export function Constraints() {
       </div>
 
       <div className="card csum">
+        {view === "month" && <MonthNav />}
         {view === "week" && (
           <div className="monthnav">
             <button className="btn sm" onClick={() => moveWeek(-1)} aria-label="השבוע הקודם">
@@ -163,20 +167,45 @@ export function Constraints() {
           })}
         </div>
       ) : (
-        <div className="card">
-          <div className="list">
-            {workers.map((e) => {
-              const mine = state.constraints.filter((c) => c.empId === e.id && c.date.startsWith(month) && shown(c)).sort((a, b) => a.date.localeCompare(b.date));
-              return (
-                <div className="li" key={e.id} style={{ alignItems: "flex-start" }}>
-                  <b style={{ minWidth: 90 }}>{e.name}</b>
-                  <div className="prow">
-                    {mine.length ? mine.map((c) => <Row key={c.id} c={c} showDate />) : <span className="small muted">{missing.some((m) => m.id === e.id) ? "עוד לא הגיש/ה" : "אין אילוצים"}</span>}
-                  </div>
+        <div className="mcal" role="grid" aria-label="לוח חודשי">
+          {HEBREW_WEEKDAY_NAMES.map((n) => (
+            <div key={n} className="mh" role="columnheader">
+              {n}
+            </div>
+          ))}
+          {Array.from({ length: weekdayOf(first) }, (_, i) => (
+            <div key={`x${i}`} className="mc empty" />
+          ))}
+          {monthDates(month).map((d) => {
+            const list = state.constraints
+              .filter((c) => c.date === d && shown(c))
+              .sort((a, b) => a.level.localeCompare(b.level) || (empMap.get(a.empId)?.name ?? "").localeCompare(empMap.get(b.empId)?.name ?? "", "he"));
+            const more = list.length - MONTH_LINES;
+            return (
+              <div key={d} className={`mc ${weekdayOf(d) >= 5 ? "we" : ""} ${d === state.today ? "today" : ""} ${list.length ? "" : "none"}`} role="gridcell">
+                <div className="row">
+                  <b>
+                    {Number(d.slice(8))}
+                    <span className="mday"> · {HEBREW_WEEKDAY_NAMES[weekdayOf(d)]}</span>
+                  </b>
+                  <span className="spacer" />
+                  <button className="btn ghost sm" onClick={() => openNew(d)} aria-label={`הוספת אילוץ ל-${formatDDMM(d)}`}>
+                    +
+                  </button>
                 </div>
-              );
-            })}
-          </div>
+                {list.slice(0, more > 0 ? MONTH_LINES - 1 : MONTH_LINES).map((c) => (
+                  <button key={c.id} className={`mline ${LEVEL_CLASS[c.level]}`} onClick={() => openEdit(c)} title={`${empMap.get(c.empId)?.name} · ${LEVEL_NAME[c.level]} · ${SHIFT_WORD[c.shift]}`}>
+                    {empMap.get(c.empId)?.name} · {SHIFT_WORD[c.shift]}
+                  </button>
+                ))}
+                {more > 0 && (
+                  <button className="mmore" onClick={() => { setStart(weekKey(d)); setView("week"); }}>
+                    {ltr(`+${more + 1}`)}
+                  </button>
+                )}
+              </div>
+            );
+          })}
         </div>
       )}
 

@@ -123,3 +123,28 @@ button.sw.on{background:var(--brand)}button.sw.on::after{inset-inline-end:auto;i
 @media (max-width:1180px){.week7{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (max-width:860px){.week7{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:520px){.week7{grid-template-columns:minmax(0,1fr)}.dayc{min-height:0}.dayc.out{display:none}}
+/* constraints: month calendar, short words per day */
+.mcal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.mcal .mh{font-size:13px;color:var(--muted);text-align:center;padding:2px 0}
+.mc{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px 8px;min-height:112px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.mc.empty{background:transparent;border:none}
+.mc.we{background:var(--surface2)}
+.mc.today{border-color:var(--brand);box-shadow:0 0 0 2px var(--brand-soft)}
+.mc .btn.sm{padding:0 6px}
+.mline{all:unset;cursor:pointer;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:1px 6px;border-radius:5px;border-inline-start:3px solid var(--line)}
+.mline:hover{background:var(--surface2)}
+.mline:focus-visible{outline:2px solid var(--brand)}
+.mline.lv-cannot{border-inline-start-color:var(--bad);color:var(--bad)}
+.mline.lv-preferNot{border-inline-start-color:var(--warn);color:var(--warn)}
+.mline.lv-prefer{border-inline-start-color:var(--ok);color:var(--ok)}
+.mmore{all:unset;cursor:pointer;font-size:12px;font-weight:700;color:var(--brand);padding:0 6px}
+.mmore:focus-visible{outline:2px solid var(--brand)}
+.mday{display:none;font-weight:400;color:var(--muted)}
+/* phone: the month becomes a list of the days that have something marked */
+@media (max-width:600px){
+  .mcal{grid-template-columns:minmax(0,1fr);gap:8px}
+  .mcal .mh,.mc.empty,.mc.none{display:none}
+  .mc{min-height:0}
+  .mday{display:inline}
+  .mline{white-space:normal;font-size:13.5px}
+}
