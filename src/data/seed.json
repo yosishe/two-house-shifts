@@ -1,0 +1,1140 @@
+{
+ "note": "שמות בדויים. הדפוסים (בית, תמהיל, ימים קבועים, לילות, סופי שבוע, תפקיד) נלמדו מסידור אמיתי, ספטמבר עד דצמבר 2026.",
+ "employees": [
+  {
+   "id": "e01",
+   "name": "בועז",
+   "role": "mgmt",
+   "house": "both",
+   "target": 0,
+   "mix": {
+    "morning": 0.0,
+    "evening": 0.0,
+    "night": 0.0
+   },
+   "fixed": [],
+   "nightsPerMonth": 0.0,
+   "weekendsPerMonth": 0.0,
+   "backup": false,
+   "trainee": false,
+   "isNew": false,
+   "standbyDays": [
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "e02",
+   "name": "הגר",
+   "role": "staff",
+   "house": "both",
+   "target": 17,
+   "mix": {
+    "morning": 0.3,
+    "evening": 0.6,
+    "night": 0.1
+   },
+   "fixed": [
+    {
+     "dow": 2,
+     "shift": "evening"
+    },
+    {
+     "dow": 4,
+     "shift": "evening"
+    }
+   ],
+   "nightsPerMonth": 1.8,
+   "weekendsPerMonth": 3.5,
+   "backup": true,
+   "trainee": false,
+   "isNew": false,
+   "standbyDays": []
+  },
+  {
+   "id": "e03",
+   "name": "תרצה",
+   "role": "staff",
+   "house": "both",
+   "target": 13,
+   "mix": {
+    "morning": 0.28,
+    "evening": 0.45,
+    "night": 0.26
+   },
+   "fixed": [],
+   "nightsPerMonth": 3.5,
+   "weekendsPerMonth": 1.5,
+   "backup": false,
+   "trainee": false,
+   "isNew": false,
+   "standbyDays": []
+  },
+  {
+   "id": "e04",
+   "name": "ירדנה",
+   "role": "staff",
+   "house": "both",
+   "target": 4,
+   "mix": {
+    "morning": 0.0,
+    "evening": 1.0,
+    "night": 0.0
+   },
+   "fixed": [
+    {
+     "dow": 1,
+     "shift": "evening"
+    },
+    {
+     "dow": 3,
+     "shift": "evening"
+    }
+   ],
+   "nightsPerMonth": 0.0,
+   "weekendsPerMonth": 0.2,
+   "backup": false,
+   "trainee": false,
+   "isNew": false,
+   "standbyDays": []
+  },
+  {
+   "id": "e05",
+   "name": "צביה",
+   "role": "staff",
+   "house": "tavor",
+   "target": 16,
+   "mix": {
+    "morning": 0.21,
+    "evening": 0.76,
+    "night": 0.03
+   },
+   "fixed": [
+    {
+     "dow": 1,
+     "shift": "evening"
+    },
+    {
+     "dow": 4,
+     "shift": "evening"
+    }
+   ],
+   "nightsPerMonth": 0.5,
+   "weekendsPerMonth": 3.0,
+   "backup": false,
+   "trainee": false,
+   "isNew": false,
+   "standbyDays": []
+  },
+  {
+   "id": "e06",
+   "name": "נחמה",
+   "role": "staff",
+   "house": "both",
+   "target": 16,
+   "mix": {
+    "morning": 0.38,
+    "evening": 0.56,
+    "night": 0.06
+   },
+   "fixed": [],
+   "nightsPerMonth": 1.0,
+   "weekendsPerMonth": 2.0,
+   "backup": false,
+   "trainee": true,
+   "isNew": true,
+   "standbyDays": []
+  },
+  {
+   "id": "e07",
+   "name": "ברכה",
+   "role": "staff",
+   "house": "arbel",
+   "target": 13,
+   "mix": {
+    "morning": 0.48,
+    "evening": 0.35,
+    "night": 0.17
+   },
+   "fixed": [
+    {
+     "dow": 3,
+     "shift": "morning"
+    }
+   ],
+   "nightsPerMonth": 2.2,
+   "weekendsPerMonth": 1.2,
+   "backup": false,
+   "trainee": false,
+   "isNew": false,
+   "standbyDays": []
+  },
+  {
+   "id": "e08",
+   "name": "חגית",
+   "role": "staff",
+   "house": "both",
+   "target": 11,
+   "mix": {
+    "morning": 0.25,
+    "evening": 0.73,
+    "night": 0.02
+   },
+   "fixed": [
+    {
+     "dow": 3,
+     "shift": "evening"
+    }
+   ],
+   "nightsPerMonth": 0.2,
+   "weekendsPerMonth": 1.8,
+   "backup": false,
+   "trainee": false,
+   "isNew": false,
+   "standbyDays": []
+  },
+  {
+   "id": "e09",
+   "name": "לאה",
+   "role": "staff",
+   "house": "tavor",
+   "target": 5,
+   "mix": {
+    "morning": 0.1,
+    "evening": 0.15,
+    "night": 0.75
+   },
+   "fixed": [],
+   "nightsPerMonth": 3.8,
+   "weekendsPerMonth": 0.2,
+   "backup": true,
+   "trainee": false,
+   "isNew": false,
+   "standbyDays": []
+  },
+  {
+   "id": "e10",
+   "name": "פזית",
+   "role": "staff",
+   "house": "tavor",
+   "target": 16,
+   "mix": {
+    "morning": 0.6,
+    "evening": 0.4,
+    "night": 0.0
+   },
+   "fixed": [
+    {
+     "dow": 0,
+     "shift": "morning"
+    },
+    {
+     "dow": 1,
+     "shift": "morning"
+    },
+    {
+     "dow": 3,
+     "shift": "evening"
+    },
+    {
+     "dow": 3,
+     "shift": "morning"
+    }
+   ],
+   "nightsPerMonth": 0.0,
+   "weekendsPerMonth": 0.0,
+   "backup": false,
+   "trainee": false,
+   "isNew": false,
+   "standbyDays": []
+  },
+  {
+   "id": "e11",
+   "name": "אלונה",
+   "role": "staff",
+   "house": "both",
+   "target": 14,
+   "mix": {
+    "morning": 0.49,
+    "evening": 0.29,
+    "night": 0.22
+   },
+   "fixed": [],
+   "nightsPerMonth": 3.0,
+   "weekendsPerMonth": 2.0,
+   "backup": false,
+   "trainee": false,
+   "isNew": false,
+   "standbyDays": []
+  },
+  {
+   "id": "e12",
+   "name": "אדוה",
+   "role": "staff",
+   "house": "both",
+   "target": 18,
+   "mix": {
+    "morning": 0.19,
+    "evening": 0.73,
+    "night": 0.09
+   },
+   "fixed": [
+    {
+     "dow": 0,
+     "shift": "evening"
+    },
+    {
+     "dow": 3,
+     "shift": "evening"
+    },
+    {
+     "dow": 4,
+     "shift": "evening"
+    },
+    {
+     "dow": 6,
+     "shift": "morning"
+    }
+   ],
+   "nightsPerMonth": 1.5,
+   "weekendsPerMonth": 2.8,
+   "backup": true,
+   "trainee": false,
+   "isNew": false,
+   "standbyDays": []
+  },
+  {
+   "id": "e13",
+   "name": "ינון",
+   "role": "staff",
+   "house": "tavor",
+   "target": 10,
+   "mix": {
+    "morning": 0.43,
+    "evening": 0.57,
+    "night": 0.0
+   },
+   "fixed": [
+    {
+     "dow": 1,
+     "shift": "evening"
+    },
+    {
+     "dow": 2,
+     "shift": "morning"
+    }
+   ],
+   "nightsPerMonth": 0.0,
+   "weekendsPerMonth": 1.3,
+   "backup": false,
+   "trainee": false,
+   "isNew": false,
+   "standbyDays": []
+  },
+  {
+   "id": "e14",
+   "name": "אסנת",
+   "role": "mgmt",
+   "house": "both",
+   "target": 0,
+   "mix": {
+    "morning": 0.0,
+    "evening": 0.0,
+    "night": 0.0
+   },
+   "fixed": [],
+   "nightsPerMonth": 0.0,
+   "weekendsPerMonth": 0.0,
+   "backup": false,
+   "trainee": false,
+   "isNew": false,
+   "standbyDays": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "e15",
+   "name": "שגיא",
+   "role": "staff",
+   "house": "both",
+   "target": 16,
+   "mix": {
+    "morning": 0.35,
+    "evening": 0.11,
+    "night": 0.53
+   },
+   "fixed": [
+    {
+     "dow": 5,
+     "shift": "night"
+    }
+   ],
+   "nightsPerMonth": 8.2,
+   "weekendsPerMonth": 3.0,
+   "backup": true,
+   "trainee": false,
+   "isNew": false,
+   "standbyDays": []
+  },
+  {
+   "id": "e16",
+   "name": "איילת",
+   "role": "staff",
+   "house": "both",
+   "target": 13,
+   "mix": {
+    "morning": 0.29,
+    "evening": 0.58,
+    "night": 0.13
+   },
+   "fixed": [
+    {
+     "dow": 1,
+     "shift": "evening"
+    }
+   ],
+   "nightsPerMonth": 1.8,
+   "weekendsPerMonth": 2.2,
+   "backup": true,
+   "trainee": false,
+   "isNew": false,
+   "standbyDays": []
+  },
+  {
+   "id": "e17",
+   "name": "גפן",
+   "role": "staff",
+   "house": "arbel",
+   "target": 1,
+   "mix": {
+    "morning": 1.0,
+    "evening": 0.0,
+    "night": 0.0
+   },
+   "fixed": [],
+   "nightsPerMonth": 0.0,
+   "weekendsPerMonth": 0.0,
+   "backup": false,
+   "trainee": false,
+   "isNew": true,
+   "standbyDays": []
+  },
+  {
+   "id": "e18",
+   "name": "יהודית",
+   "role": "mgmt",
+   "house": "both",
+   "target": 0,
+   "mix": {
+    "morning": 0.0,
+    "evening": 0.0,
+    "night": 0.0
+   },
+   "fixed": [],
+   "nightsPerMonth": 0.0,
+   "weekendsPerMonth": 0.0,
+   "backup": false,
+   "trainee": false,
+   "isNew": false,
+   "standbyDays": [
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "e19",
+   "name": "נאוה",
+   "role": "staff",
+   "house": "both",
+   "target": 15,
+   "mix": {
+    "morning": 0.16,
+    "evening": 0.56,
+    "night": 0.29
+   },
+   "fixed": [
+    {
+     "dow": 1,
+     "shift": "evening"
+    },
+    {
+     "dow": 2,
+     "shift": "evening"
+    }
+   ],
+   "nightsPerMonth": 4.3,
+   "weekendsPerMonth": 1.3,
+   "backup": false,
+   "trainee": true,
+   "isNew": true,
+   "standbyDays": []
+  },
+  {
+   "id": "e20",
+   "name": "ורדית",
+   "role": "staff",
+   "house": "both",
+   "target": 14,
+   "mix": {
+    "morning": 0.37,
+    "evening": 0.39,
+    "night": 0.24
+   },
+   "fixed": [],
+   "nightsPerMonth": 3.3,
+   "weekendsPerMonth": 2.0,
+   "backup": true,
+   "trainee": false,
+   "isNew": false,
+   "standbyDays": []
+  },
+  {
+   "id": "e21",
+   "name": "נורית",
+   "role": "staff",
+   "house": "arbel",
+   "target": 14,
+   "mix": {
+    "morning": 0.38,
+    "evening": 0.5,
+    "night": 0.12
+   },
+   "fixed": [
+    {
+     "dow": 0,
+     "shift": "evening"
+    },
+    {
+     "dow": 5,
+     "shift": "morning"
+    }
+   ],
+   "nightsPerMonth": 1.8,
+   "weekendsPerMonth": 3.2,
+   "backup": false,
+   "trainee": false,
+   "isNew": false,
+   "standbyDays": []
+  },
+  {
+   "id": "e22",
+   "name": "כרמית",
+   "role": "staff",
+   "house": "both",
+   "target": 13,
+   "mix": {
+    "morning": 0.29,
+    "evening": 0.37,
+    "night": 0.33
+   },
+   "fixed": [],
+   "nightsPerMonth": 4.2,
+   "weekendsPerMonth": 2.0,
+   "backup": false,
+   "trainee": false,
+   "isNew": false,
+   "standbyDays": []
+  },
+  {
+   "id": "e23",
+   "name": "גיא",
+   "role": "staff",
+   "house": "both",
+   "target": 10,
+   "mix": {
+    "morning": 0.5,
+    "evening": 0.42,
+    "night": 0.08
+   },
+   "fixed": [],
+   "nightsPerMonth": 0.8,
+   "weekendsPerMonth": 1.5,
+   "backup": false,
+   "trainee": false,
+   "isNew": false,
+   "standbyDays": []
+  },
+  {
+   "id": "e24",
+   "name": "ענבל",
+   "role": "staff",
+   "house": "both",
+   "target": 8,
+   "mix": {
+    "morning": 0.0,
+    "evening": 0.0,
+    "night": 1.0
+   },
+   "fixed": [
+    {
+     "dow": 0,
+     "shift": "night"
+    },
+    {
+     "dow": 1,
+     "shift": "night"
+    }
+   ],
+   "nightsPerMonth": 7.5,
+   "weekendsPerMonth": 0.2,
+   "backup": true,
+   "trainee": false,
+   "isNew": false,
+   "standbyDays": []
+  },
+  {
+   "id": "e25",
+   "name": "שושנה",
+   "role": "staff",
+   "house": "both",
+   "target": 11,
+   "mix": {
+    "morning": 0.28,
+    "evening": 0.33,
+    "night": 0.4
+   },
+   "fixed": [],
+   "nightsPerMonth": 4.2,
+   "weekendsPerMonth": 1.5,
+   "backup": true,
+   "trainee": false,
+   "isNew": false,
+   "standbyDays": []
+  },
+  {
+   "id": "e26",
+   "name": "תום",
+   "role": "staff",
+   "house": "arbel",
+   "target": 20,
+   "mix": {
+    "morning": 0.22,
+    "evening": 0.67,
+    "night": 0.12
+   },
+   "fixed": [
+    {
+     "dow": 0,
+     "shift": "evening"
+    },
+    {
+     "dow": 2,
+     "shift": "evening"
+    },
+    {
+     "dow": 4,
+     "shift": "evening"
+    }
+   ],
+   "nightsPerMonth": 2.3,
+   "weekendsPerMonth": 3.0,
+   "backup": true,
+   "trainee": false,
+   "isNew": false,
+   "standbyDays": []
+  },
+  {
+   "id": "e27",
+   "name": "בלהה",
+   "role": "young",
+   "house": "tavor",
+   "target": 6,
+   "mix": {
+    "morning": 0.04,
+    "evening": 0.96,
+    "night": 0.0
+   },
+   "fixed": [
+    {
+     "dow": 1,
+     "shift": "evening"
+    },
+    {
+     "dow": 3,
+     "shift": "evening"
+    }
+   ],
+   "nightsPerMonth": 0.0,
+   "weekendsPerMonth": 0.2,
+   "backup": false,
+   "trainee": false,
+   "isNew": false,
+   "standbyDays": []
+  },
+  {
+   "id": "e28",
+   "name": "לימור",
+   "role": "staff",
+   "house": "arbel",
+   "target": 16,
+   "mix": {
+    "morning": 0.61,
+    "evening": 0.39,
+    "night": 0.0
+   },
+   "fixed": [
+    {
+     "dow": 0,
+     "shift": "morning"
+    },
+    {
+     "dow": 1,
+     "shift": "evening"
+    },
+    {
+     "dow": 1,
+     "shift": "morning"
+    },
+    {
+     "dow": 3,
+     "shift": "evening"
+    },
+    {
+     "dow": 3,
+     "shift": "morning"
+    }
+   ],
+   "nightsPerMonth": 0.0,
+   "weekendsPerMonth": 0.0,
+   "backup": false,
+   "trainee": false,
+   "isNew": false,
+   "standbyDays": []
+  },
+  {
+   "id": "e29",
+   "name": "מלכה",
+   "role": "staff",
+   "house": "tavor",
+   "target": 10,
+   "mix": {
+    "morning": 0.15,
+    "evening": 0.82,
+    "night": 0.03
+   },
+   "fixed": [
+    {
+     "dow": 2,
+     "shift": "evening"
+    }
+   ],
+   "nightsPerMonth": 0.2,
+   "weekendsPerMonth": 1.5,
+   "backup": false,
+   "trainee": false,
+   "isNew": false,
+   "standbyDays": []
+  },
+  {
+   "id": "e30",
+   "name": "אביגיל",
+   "role": "staff",
+   "house": "arbel",
+   "target": 20,
+   "mix": {
+    "morning": 0.46,
+    "evening": 0.54,
+    "night": 0.0
+   },
+   "fixed": [
+    {
+     "dow": 0,
+     "shift": "morning"
+    },
+    {
+     "dow": 1,
+     "shift": "evening"
+    },
+    {
+     "dow": 2,
+     "shift": "evening"
+    },
+    {
+     "dow": 3,
+     "shift": "evening"
+    },
+    {
+     "dow": 3,
+     "shift": "morning"
+    },
+    {
+     "dow": 4,
+     "shift": "morning"
+    }
+   ],
+   "nightsPerMonth": 0.0,
+   "weekendsPerMonth": 0.0,
+   "backup": false,
+   "trainee": false,
+   "isNew": false,
+   "standbyDays": []
+  },
+  {
+   "id": "e31",
+   "name": "יעלה",
+   "role": "staff",
+   "house": "tavor",
+   "target": 19,
+   "mix": {
+    "morning": 0.57,
+    "evening": 0.43,
+    "night": 0.0
+   },
+   "fixed": [
+    {
+     "dow": 0,
+     "shift": "morning"
+    },
+    {
+     "dow": 1,
+     "shift": "evening"
+    },
+    {
+     "dow": 3,
+     "shift": "morning"
+    },
+    {
+     "dow": 4,
+     "shift": "morning"
+    }
+   ],
+   "nightsPerMonth": 0.0,
+   "weekendsPerMonth": 0.0,
+   "backup": false,
+   "trainee": false,
+   "isNew": false,
+   "standbyDays": []
+  },
+  {
+   "id": "e32",
+   "name": "ניר",
+   "role": "young",
+   "house": "arbel",
+   "target": 4,
+   "mix": {
+    "morning": 0.07,
+    "evening": 0.93,
+    "night": 0.0
+   },
+   "fixed": [
+    {
+     "dow": 3,
+     "shift": "evening"
+    }
+   ],
+   "nightsPerMonth": 0.0,
+   "weekendsPerMonth": 0.0,
+   "backup": false,
+   "trainee": false,
+   "isNew": false,
+   "standbyDays": []
+  },
+  {
+   "id": "e33",
+   "name": "אילנה",
+   "role": "staff",
+   "house": "both",
+   "target": 2,
+   "mix": {
+    "morning": 0.67,
+    "evening": 0.33,
+    "night": 0.0
+   },
+   "fixed": [],
+   "nightsPerMonth": 0.0,
+   "weekendsPerMonth": 0.0,
+   "backup": false,
+   "trainee": false,
+   "isNew": false,
+   "standbyDays": []
+  },
+  {
+   "id": "e34",
+   "name": "ניצה",
+   "role": "mgmt",
+   "house": "both",
+   "target": 0,
+   "mix": {
+    "morning": 0.0,
+    "evening": 0.0,
+    "night": 0.0
+   },
+   "fixed": [],
+   "nightsPerMonth": 0.0,
+   "weekendsPerMonth": 0.0,
+   "backup": false,
+   "trainee": false,
+   "isNew": false,
+   "standbyDays": [
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "e35",
+   "name": "ברק",
+   "role": "staff",
+   "house": "both",
+   "target": 8,
+   "mix": {
+    "morning": 0.0,
+    "evening": 0.0,
+    "night": 1.0
+   },
+   "fixed": [
+    {
+     "dow": 1,
+     "shift": "night"
+    },
+    {
+     "dow": 6,
+     "shift": "night"
+    }
+   ],
+   "nightsPerMonth": 8.5,
+   "weekendsPerMonth": 2.0,
+   "backup": true,
+   "trainee": false,
+   "isNew": false,
+   "standbyDays": []
+  },
+  {
+   "id": "e36",
+   "name": "פנינה",
+   "role": "staff",
+   "house": "both",
+   "target": 7,
+   "mix": {
+    "morning": 0.41,
+    "evening": 0.31,
+    "night": 0.28
+   },
+   "fixed": [],
+   "nightsPerMonth": 2.0,
+   "weekendsPerMonth": 1.2,
+   "backup": false,
+   "trainee": false,
+   "isNew": false,
+   "standbyDays": []
+  },
+  {
+   "id": "e37",
+   "name": "אסף",
+   "role": "staff",
+   "house": "arbel",
+   "target": 16,
+   "mix": {
+    "morning": 0.32,
+    "evening": 0.45,
+    "night": 0.23
+   },
+   "fixed": [],
+   "nightsPerMonth": 3.5,
+   "weekendsPerMonth": 3.2,
+   "backup": true,
+   "trainee": false,
+   "isNew": false,
+   "standbyDays": []
+  },
+  {
+   "id": "e38",
+   "name": "ורד",
+   "role": "staff",
+   "house": "both",
+   "target": 20,
+   "mix": {
+    "morning": 0.53,
+    "evening": 0.47,
+    "night": 0.0
+   },
+   "fixed": [
+    {
+     "dow": 1,
+     "shift": "morning"
+    },
+    {
+     "dow": 2,
+     "shift": "evening"
+    },
+    {
+     "dow": 3,
+     "shift": "morning"
+    },
+    {
+     "dow": 4,
+     "shift": "evening"
+    }
+   ],
+   "nightsPerMonth": 0.0,
+   "weekendsPerMonth": 0.0,
+   "backup": false,
+   "trainee": false,
+   "isNew": false,
+   "standbyDays": []
+  },
+  {
+   "id": "e39",
+   "name": "דרור",
+   "role": "staff",
+   "house": "arbel",
+   "target": 19,
+   "mix": {
+    "morning": 0.26,
+    "evening": 0.46,
+    "night": 0.28
+   },
+   "fixed": [
+    {
+     "dow": 1,
+     "shift": "evening"
+    },
+    {
+     "dow": 4,
+     "shift": "night"
+    }
+   ],
+   "nightsPerMonth": 5.2,
+   "weekendsPerMonth": 2.5,
+   "backup": true,
+   "trainee": false,
+   "isNew": false,
+   "standbyDays": []
+  },
+  {
+   "id": "e40",
+   "name": "עירית",
+   "role": "staff",
+   "house": "both",
+   "target": 9,
+   "mix": {
+    "morning": 0.35,
+    "evening": 0.41,
+    "night": 0.24
+   },
+   "fixed": [
+    {
+     "dow": 3,
+     "shift": "evening"
+    }
+   ],
+   "nightsPerMonth": 2.2,
+   "weekendsPerMonth": 1.8,
+   "backup": true,
+   "trainee": false,
+   "isNew": false,
+   "standbyDays": []
+  },
+  {
+   "id": "e41",
+   "name": "מתן",
+   "role": "staff",
+   "house": "both",
+   "target": 18,
+   "mix": {
+    "morning": 0.32,
+    "evening": 0.4,
+    "night": 0.29
+   },
+   "fixed": [],
+   "nightsPerMonth": 5.2,
+   "weekendsPerMonth": 3.2,
+   "backup": true,
+   "trainee": false,
+   "isNew": false,
+   "standbyDays": []
+  },
+  {
+   "id": "e42",
+   "name": "יפית",
+   "role": "staff",
+   "house": "both",
+   "target": 20,
+   "mix": {
+    "morning": 0.3,
+    "evening": 0.53,
+    "night": 0.16
+   },
+   "fixed": [
+    {
+     "dow": 2,
+     "shift": "evening"
+    },
+    {
+     "dow": 5,
+     "shift": "evening"
+    }
+   ],
+   "nightsPerMonth": 3.2,
+   "weekendsPerMonth": 3.2,
+   "backup": false,
+   "trainee": false,
+   "isNew": false,
+   "standbyDays": []
+  },
+  {
+   "id": "e43",
+   "name": "רם",
+   "role": "staff",
+   "house": "both",
+   "target": 11,
+   "mix": {
+    "morning": 0.23,
+    "evening": 0.41,
+    "night": 0.36
+   },
+   "fixed": [],
+   "nightsPerMonth": 4.0,
+   "weekendsPerMonth": 1.0,
+   "backup": true,
+   "trainee": false,
+   "isNew": false,
+   "standbyDays": []
+  },
+  {
+   "id": "e44",
+   "name": "שחר",
+   "role": "staff",
+   "house": "tavor",
+   "target": 20,
+   "mix": {
+    "morning": 0.45,
+    "evening": 0.55,
+    "night": 0.0
+   },
+   "fixed": [
+    {
+     "dow": 0,
+     "shift": "evening"
+    },
+    {
+     "dow": 1,
+     "shift": "morning"
+    },
+    {
+     "dow": 2,
+     "shift": "morning"
+    },
+    {
+     "dow": 3,
+     "shift": "evening"
+    },
+    {
+     "dow": 4,
+     "shift": "evening"
+    }
+   ],
+   "nightsPerMonth": 0.0,
+   "weekendsPerMonth": 0.0,
+   "backup": false,
+   "trainee": false,
+   "isNew": false,
+   "standbyDays": []
+  }
+ ]
+}
