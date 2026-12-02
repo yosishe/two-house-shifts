@@ -36,6 +36,8 @@ export function demoConstraints(employees: Employee[], month: MonthKey, salt = 7
   const kinds: (WorkShift | "day")[] = ["day", "day", "morning", "evening", "night"];
   for (const e of employees) {
     if (e.role === "mgmt") continue;
+    // about one in ten has not submitted yet
+    if (rand() < 0.1) continue;
     const n = 1 + Math.floor(rand() * 3);
     for (let i = 0; i < n; i++) {
       const date = dates[Math.floor(rand() * dates.length)];
@@ -55,7 +57,7 @@ export function buildDemo(): AppState {
   const constraints = [...demoConstraints(employees, DEMO_MONTH), ...demoConstraints(employees, addMonths(DEMO_MONTH, 1))];
   const dec = propose({ month: DEMO_MONTH, settings, employees, constraints, current: [], mode: "fresh", seed: 3 });
   // two open seats left on purpose, so the dashboard and the swap screen have something to show
-  const drop = dec.assignments.filter((a) => a.shift === "evening" && a.date === "2026-12-26" && a.house === "tavor").slice(0, 1);
+  const drop = dec.assignments.filter((a) => a.shift === "evening" && a.date === "2026-12-26" && a.house === "tavor" && !a.overlap && employees.find((e) => e.id === a.empId)?.role === "staff").slice(0, 1);
   const dropNight = dec.assignments.filter((a) => a.shift === "night" && a.date === "2026-12-25" && !a.backup).slice(0, 1);
   const gone = new Set([...drop, ...dropNight].map((a) => a.id));
   const assignments = dec.assignments.filter((a) => !gone.has(a.id));

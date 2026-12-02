@@ -4,7 +4,7 @@ import { buildDemo, DEMO_MONTH, type AppState } from "../domain/demo";
 import type { Ctx } from "../domain/candidates";
 import type { Assignment, Employee, MonthKey } from "../domain/types";
 
-const KEY = "two-house-shifts:v1";
+const KEY = "two-house-shifts:v2";
 
 function load(): AppState {
   try {
